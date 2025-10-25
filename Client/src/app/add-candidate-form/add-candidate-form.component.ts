@@ -1,5 +1,5 @@
 import { CandidateService } from './../services/candidate.service';
-import { Component, signal } from '@angular/core';
+import { Component, EventEmitter, Output, signal } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -14,6 +14,7 @@ import { Candidate } from '../models/candidate.model';
   styleUrl: './add-candidate-form.component.css'
 })
 export class AddCandidateFormComponent {
+  @Output() submitted = new EventEmitter<void>();
   form: FormGroup;
   file?: File;
   errorMsg = signal('');
@@ -39,8 +40,12 @@ export class AddCandidateFormComponent {
     try {
       if(candidate) {
         const candidates = JSON.parse(localStorage.getItem('candidates') || "[]");
+        let nextId = JSON.parse(localStorage.getItem('nextId') || '0');
+        candidate.id = nextId;
         candidates.push(candidate);
         localStorage.setItem('candidates', JSON.stringify(candidates));
+        nextId = nextId + 1;
+        localStorage.setItem('nextId', JSON.stringify(nextId));
       }
     } catch(e) {
       console.log('error adding candidate');
@@ -64,8 +69,8 @@ export class AddCandidateFormComponent {
           next: (res) => {
             this.addToLocalStorage(res);
             this.form.reset();
-           this.file = undefined;
-            console.log('Backend response:', res);
+            this.file = undefined;
+            this.submitted.emit();
           },
           error: (err) => {
             this.errorMsg = err.error.message;

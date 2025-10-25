@@ -1,0 +1,15 @@
+.table-container {
+  margin: 4rem auto;
+  width: 90%;
+  max-width: 800px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+th, td{
+  text-align: center;
+}
