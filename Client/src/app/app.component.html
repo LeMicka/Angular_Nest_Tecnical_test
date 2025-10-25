@@ -1,5 +1,6 @@
 <header>
   <h1 class="header-title">Candidates List</h1>
 </header>
-<app-add-candidate-form></app-add-candidate-form>
+<app-add-candidate-form (submitted)="table.loadCandidates()"></app-add-candidate-form>
+<app-candidates-table #table></app-candidates-table>
 <router-outlet />

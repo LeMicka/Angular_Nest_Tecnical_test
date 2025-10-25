@@ -9,7 +9,6 @@ export class CandidatesService {
     const sheetName = workbook.SheetNames[0];
     const sheet = workbook.Sheets[sheetName];
     const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 }) as any[][];
-    console.log(rows);
 
     if (rows.length > 2 || rows.length === 0) {
       throw new BadRequestException(
