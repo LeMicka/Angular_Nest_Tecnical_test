@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { Candidate } from '../models/candidate.model';
 
 @Component({
   standalone: true,
@@ -34,6 +35,18 @@ export class AddCandidateFormComponent {
     }
   }
 
+  addToLocalStorage(candidate: Candidate) {
+    try {
+      if(candidate) {
+        const candidates = JSON.parse(localStorage.getItem('candidates') || "[]");
+        candidates.push(candidate);
+        localStorage.setItem('candidates', JSON.stringify(candidates));
+      }
+    } catch(e) {
+      console.log('error adding candidate');
+    }
+  }
+
   onSubmit() {
      if (this.form.invalid || !this.file) return;
      const name = this.form.value.name.trim();
@@ -49,9 +62,13 @@ export class AddCandidateFormComponent {
         
         this.candidateService.uploadCandidate(formData).subscribe({
           next: (res) => {
+            this.addToLocalStorage(res);
+            this.form.reset();
+           this.file = undefined;
             console.log('Backend response:', res);
           },
           error: (err) => {
+            this.errorMsg = err.error.message;
             console.log(err);
           }
         })
