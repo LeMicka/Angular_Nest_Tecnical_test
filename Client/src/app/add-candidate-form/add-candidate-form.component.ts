@@ -1,3 +1,4 @@
+import { CandidateService } from './../services/candidate.service';
 import { Component, signal } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -17,7 +18,8 @@ export class AddCandidateFormComponent {
   errorMsg = signal('');
 
   constructor(
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private candidateService: CandidateService
   ) {
     this.form = this.fb.group({
       name: ['', Validators.required],
@@ -44,7 +46,15 @@ export class AddCandidateFormComponent {
         formData.append('name', name);
         formData.append('surname', surname);
         formData.append('file', this.file, this.file.name);
-        console.log(formData.values);
+        
+        this.candidateService.uploadCandidate(formData).subscribe({
+          next: (res) => {
+            console.log('Backend response:', res);
+          },
+          error: (err) => {
+            console.log(err);
+          }
+        })
       }
     }
 }
