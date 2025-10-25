@@ -1,0 +1,20 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="candidate-form">
+  <mat-form-field appearance="fill">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Surname</mat-label>
+    <input matInput formControlName="surname">
+  </mat-form-field>
+
+  <button type="button" mat-raised-button (click)="fileInput.click()">Excel File (One Row)</button>
+  <input hidden (change)="onFileChange($event)" #fileInput type="file" accept=".xlsx,.xls">
+  <span class="file-name">{{file?.name}}</span>
+
+  <span class="error-message">{{errorMsg()}}</span>
+  <button mat-raised-button type="submit" [disabled]="form.invalid || !file">
+    Submit
+  </button>
+</form>

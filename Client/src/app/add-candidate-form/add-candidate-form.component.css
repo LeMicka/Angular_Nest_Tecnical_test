@@ -1,0 +1,11 @@
+.candidate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 300px;
+  margin: 2rem auto;
+}
+
+.error-message {
+  color: red;
+}
