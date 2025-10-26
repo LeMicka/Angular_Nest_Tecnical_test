@@ -48,7 +48,7 @@ export class AddCandidateFormComponent {
         localStorage.setItem('nextId', JSON.stringify(nextId));
       }
     } catch(e) {
-      console.log('error adding candidate');
+      console.error('error adding candidate');
     }
   }
 
@@ -71,10 +71,10 @@ export class AddCandidateFormComponent {
             this.form.reset();
             this.file = undefined;
             this.submitted.emit();
+            this.errorMsg.set('');
           },
           error: (err) => {
-            this.errorMsg = err.error.message;
-            console.log(err);
+            this.errorMsg.set(err.error.message);
           }
         })
       }
