@@ -18,7 +18,7 @@ export class CandidatesService {
       throw new BadRequestException('The excel file must have only 3 columns.');
     }
 
-    const dataRow = (rows.length === 2 ? rows[1] : rows[0])?.map((h: unknown) =>
+    const dataRow = (rows[1].length == 0 ? rows[0] : rows[1])?.map((h: unknown) =>
       String(h).trim().toLowerCase(),
     );
 
